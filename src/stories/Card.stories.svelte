@@ -2,7 +2,7 @@
 <script module lang="ts">
   import type { ComponentProps } from 'svelte';
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import Card from '$lib/Card.svelte';
+  import Card from '#lib/Card.svelte';
 
   const variants = ['default', 'container', 'project'] as const;
   type CardArgs = Omit<ComponentProps<typeof Card>, 'children'>;
@@ -21,7 +21,7 @@
 </script>
 
 <script lang="ts">
-  import { cx } from '$lib/utils';
+  import { cx } from '#lib/utils/index.ts';
 </script>
 
 <Story name="Default">

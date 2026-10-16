@@ -1,7 +1,7 @@
 <!-- src/lib/Hero.svelte -->
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements';
-  import { cx } from '$lib/utils';
+  import { cx } from '#lib/utils/index.ts';
 
   type Props = HTMLAttributes<HTMLDivElement> & {
     imageSrc?: string;

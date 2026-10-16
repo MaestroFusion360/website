@@ -2,8 +2,8 @@
 <script module lang="ts">
   import type { ComponentProps } from 'svelte';
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import Carousel from '$lib/Carousel.svelte';
-  import Card from '$lib/Card.svelte';
+  import Carousel from '#lib/Carousel.svelte';
+  import Card from '#lib/Card.svelte';
 
   type Slide = { title: string; description: string };
   type CarouselArgs = Omit<ComponentProps<typeof Carousel>, 'children'>;
@@ -38,7 +38,7 @@
 </script>
 
 <script lang="ts">
-  import { cx } from '$lib/utils';
+  import { cx } from '#lib/utils/index.ts';
 </script>
 
 <Story name="Default">

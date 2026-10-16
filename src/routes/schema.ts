@@ -1,4 +1,4 @@
-//src/routes/schema.ts
+import { projects } from '#lib/data/projects.ts';
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -15,55 +15,19 @@ const projectsSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'MaestroFusion360 Projects',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'svelte-comp',
-      url: 'https://github.com/MaestroFusion360/svelte-comp',
-      description: 'Svelte 5 UI components library with TailwindCSS styling.'
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: 'Planner',
-      url: 'https://github.com/MaestroFusion360/task_planning',
-      description: 'Desktop planner with Gantt chart for manufacturing scheduling.'
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      name: 'Easy G-Code Plot',
-      url: 'https://github.com/MaestroFusion360/easy_gcode_plot',
-      description: 'G-code editor and 3D toolpath visualizer.'
-    },
-    {
-      '@type': 'ListItem',
-      position: 4,
-      name: 'SmartPost',
-      url: 'https://github.com/MaestroFusion360/SmartPost',
-      description: 'Fusion 360 postprocessor helper for faster multi-tool outputs.'
-    },
-    {
-      '@type': 'ListItem',
-      position: 5,
-      name: '@postprocessors_bot',
-      url: 'https://t.me/postprocessors_bot',
-      description: 'Telegram bot for sharing CAM postprocessors.'
-    },
-    {
-      '@type': 'ListItem',
-      position: 6,
-      name: 'MoveOp',
-      url: 'https://github.com/MaestroFusion360/MoveOp',
-      description: 'Fusion 360 add-in to reorder imported CAM operations.'
-    }
-  ]
+  itemListElement: projects.map((project, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: project.en.title,
+    url: project.link,
+    description: project.en.description
+  }))
 };
 
-const personSchemaJson = JSON.stringify(personSchema);
-const projectsSchemaJson = JSON.stringify(projectsSchema);
-const jsonLdScriptOpen = '<scr' + 'ipt type="application/ld+json">';
-const jsonLdScriptClose = '</scr' + 'ipt>';
-export const personSchemaTag = jsonLdScriptOpen + personSchemaJson + jsonLdScriptClose;
-export const projectsSchemaTag = jsonLdScriptOpen + projectsSchemaJson + jsonLdScriptClose;
+function jsonLd(data: unknown): string {
+  const json = JSON.stringify(data).replaceAll('<', '\u003c');
+  return '<script type="application/ld+json">' + json + '</script>';
+}
+
+export const personSchemaTag = jsonLd(personSchema);
+export const projectsSchemaTag = jsonLd(projectsSchema);

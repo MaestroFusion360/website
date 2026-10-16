@@ -1,27 +1,16 @@
 ﻿<script lang="ts">
   import { setContext } from 'svelte';
   import { TEXTS, type Locale } from '../lang';
-  import { projectsData } from './projects/project';
-  import {
-    Contacts,
-    Header,
-    Footer,
-    ProjectsCarousel,
-    Technologies,
-    UpcomingCarousel
-  } from './components';
-  import type { ProjectCard as ProjectCardType } from './components';
+  import { projects } from '#lib/data/projects.ts';
+  import { Contacts, Header, Footer, ProjectsCarousel, Technologies } from './components';
   import { personSchemaTag, projectsSchemaTag } from './schema';
 
-  import { ThemeToggle, LangSwitch, Hero } from '$lib';
+  import { ThemeToggle, LangSwitch, Hero } from '#lib';
 
   const lang = $state<{ value: Locale }>({ value: 'en' });
   setContext('lang', lang);
 
   const t = $derived(TEXTS[lang.value]);
-
-  const activeProjects: ProjectCardType[] = projectsData.active;
-  const upcomingProjects: ProjectCardType[] = projectsData.upcoming;
 </script>
 
 <svelte:head>
@@ -95,15 +84,11 @@
   <section id="projects">
     <h2 data-lang="projects-title">{t['projects-title']}</h2>
     <ProjectsCarousel
-      items={activeProjects}
+      items={projects}
       locale={lang.value}
       videoMissing={t['video-missing']}
+      openVideo={t['open-video']}
     />
-  </section>
-
-  <section id="upcoming">
-    <h2 data-lang="upcoming-title">{t['upcoming-title']}</h2>
-    <UpcomingCarousel items={upcomingProjects} locale={lang.value} />
   </section>
 
   <section id="contact">

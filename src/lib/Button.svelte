@@ -2,7 +2,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import type { HTMLButtonAttributes } from 'svelte/elements';
-  import { cx } from '$lib/utils';
+  import { cx } from '#lib/utils/index.ts';
 
   type Variant = 'primary' | 'icon' | 'ghost';
 

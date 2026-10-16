@@ -10,7 +10,6 @@ I focus on clarity, predictable behavior and tools that actually help engineers 
     'tech-stack': 'Main Stack:',
     'tech-other': 'Other Tools & Skills:',
     'projects-title': 'Projects',
-    'upcoming-title': 'Future Projects',
     'contact-title': 'Contact Me',
     'skill-post': '<strong>Post Processors</strong> & <strong>CAM Automation</strong>',
     'skill-workflows': '<strong>Custom Workflows</strong>',
@@ -19,7 +18,8 @@ I focus on clarity, predictable behavior and tools that actually help engineers 
     'skill-macros': '<strong>Macros Development</strong>',
     'skill-telegram': '<strong>Aiogram Bots</strong>',
     'skill-web': '<strong>Web applications & UI (Svelte 5, TypeScript, Tailwind)</strong>',
-    'video-missing': 'Video not available'
+    'video-missing': 'Video not available',
+    'open-video': 'Open video'
   },
   ru: {
     title: 'Привет, я MaestroFusion360',
@@ -31,7 +31,6 @@ I focus on clarity, predictable behavior and tools that actually help engineers 
     'tech-stack': 'Основной стек:',
     'tech-other': 'Другие инструменты и навыки:',
     'projects-title': 'Проекты',
-    'upcoming-title': 'Будущие проекты',
     'contact-title': 'Контакты',
     'skill-post': '<strong>Постпроцессоры</strong> и <strong>автоматизация CAM</strong>',
     'skill-workflows': '<strong>Кастомные рабочие процессы</strong>',
@@ -40,7 +39,8 @@ I focus on clarity, predictable behavior and tools that actually help engineers 
     'skill-macros': '<strong>Разработка макросов</strong>',
     'skill-telegram': '<strong>Боты на Aiogram</strong>',
     'skill-web': '<strong>Веб-приложения и UI (Svelte 5, TypeScript, Tailwind)</strong>',
-    'video-missing': 'Видео недоступно'
+    'video-missing': 'Видео недоступно',
+    'open-video': 'Открыть видео'
   }
 } as const;
 

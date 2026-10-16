@@ -1,23 +1,15 @@
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { VitePWA } from 'vite-plugin-pwa';
+import adapter from '@sveltejs/adapter-static';
+import { playwright } from '@vitest/browser-playwright';
 
-/* === VARIABLES === */
-const repoName = 'website'; // repo/project name (no leading /)
-const appName = 'MaestroFusion360'; // long app name
-const shortName = 'MF360'; // short name (icon/menu)
-const description = 'Simple svelte 5 tailwind website';
-const themeColor = '#ffffff';
-const backgroundColor = '#ffffff';
-const lang = 'en';
-
-export default defineConfig(({ command }) => {
-  const basePath = command === 'build' ? `/${repoName}/` : '/';
+export default defineConfig(() => {
   const enableBrowserTests = process.env.VITEST_BROWSER === '1';
   const isVitest = Boolean(process.env.VITEST);
 
   return {
+    server: { host: '127.0.0.1' },
     resolve: isVitest
       ? {
           conditions: ['browser']
@@ -32,49 +24,16 @@ export default defineConfig(({ command }) => {
       : undefined,
     plugins: [
       tailwindcss(),
-      sveltekit(),
-      VitePWA({
-        manifestFilename: 'manifest.webmanifest',
-        injectRegister: null,
-        devOptions: {
-          enabled: true
-        },
-        includeAssets: [
-          'favicon.ico',
-          'robots.txt',
-          'sitemap.xml',
-          'assets/apple-touch-icon.png',
-          'assets/icon.svg'
-        ],
-        manifest: {
-          name: appName,
-          short_name: shortName,
-          description,
-          start_url: basePath,
-          scope: basePath,
-          display: 'standalone',
-          background_color: backgroundColor,
-          theme_color: themeColor,
-          lang,
-          icons: [
-            {
-              src: 'assets/icon-192.png',
-              sizes: '192x192',
-              type: 'image/png'
-            },
-            {
-              src: 'assets/icon-512.png',
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'any maskable'
+      sveltekit({
+        adapter: adapter(),
+        paths: { base: '/website' },
+        inspector: isVitest
+          ? false
+          : {
+              toggleKeyCombo: 'alt-x',
+              showToggleButton: 'always',
+              toggleButtonPos: 'top-right'
             }
-          ]
-        },
-        workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest}'],
-          skipWaiting: true,
-          clientsClaim: true
-        }
       })
     ],
     test: {
@@ -95,7 +54,14 @@ export default defineConfig(({ command }) => {
                 extends: './vite.config.ts',
                 test: {
                   name: 'browser',
-                  browser: { enabled: true },
+                  browser: {
+                    enabled: true,
+                    headless: true,
+                    provider: playwright({
+                      launchOptions: { channel: process.env.PLAYWRIGHT_CHANNEL }
+                    }),
+                    instances: [{ browser: 'chromium' as const }]
+                  },
                   include: ['src/**/*.svelte.{test,spec}.{js,ts}'],
                   exclude: ['src/lib/server/**']
                 }

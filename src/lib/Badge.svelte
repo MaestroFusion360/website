@@ -1,7 +1,7 @@
 <!-- src/lib/Badge.svelte -->
 <script lang="ts">
   import type { HTMLImgAttributes } from 'svelte/elements';
-  import { cx } from '$lib/utils';
+  import { cx } from '#lib/utils/index.ts';
 
   type Props = Omit<HTMLImgAttributes, 'class'> & {
     class?: string;

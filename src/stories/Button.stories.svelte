@@ -2,7 +2,7 @@
 <script module lang="ts">
   import type { ComponentProps } from 'svelte';
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import Button from '$lib/Button.svelte';
+  import Button from '#lib/Button.svelte';
 
   type ButtonArgs = Omit<ComponentProps<typeof Button>, 'children'>;
 
@@ -28,7 +28,7 @@
 </script>
 
 <script lang="ts">
-  import { cx } from '$lib/utils';
+  import { cx } from '#lib/utils/index.ts';
 </script>
 
 <Story name="Default" args={{ variant: 'primary' }}>

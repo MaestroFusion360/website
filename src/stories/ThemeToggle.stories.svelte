@@ -1,7 +1,7 @@
 <!-- src/stories/ThemeToggle.stories.svelte -->
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import ThemeToggle from '$lib/ThemeToggle.svelte';
+  import ThemeToggle from '#lib/ThemeToggle.svelte';
 
   const { Story } = defineMeta({
     title: 'Components/ThemeToggle',
@@ -11,7 +11,7 @@
 </script>
 
 <script lang="ts">
-  import { cx } from '$lib/utils';
+  import { cx } from '#lib/utils/index.ts';
 </script>
 
 <Story name="Default">

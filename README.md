@@ -1,96 +1,72 @@
-# Website (Portfolio)
+# MaestroFusion360 Website
 
-Personal portfolio website built with **SvelteKit (Svelte 5) + TypeScript + Tailwind CSS** and exported as static files via `@sveltejs/adapter-static`.
+Personal portfolio built with SvelteKit 3, Svelte 5, TypeScript and Tailwind CSS 4, exported as a static PWA.
 
-Live: `https://maestrofusion360.github.io/website/`
+Live: https://maestrofusion360.github.io/website/
 
-## Stack
+## Development
 
-- SvelteKit + Svelte 5 (Runes)
-- TypeScript
-- Tailwind CSS v4
-- PWA via `vite-plugin-pwa`
-- Storybook (SvelteKit/Vite)
-- Vitest (DOM + optional browser project)
+Use Node.js 24.15 or newer in the Node 24 release line (see .nvmrc), or Node.js 26+.
 
-## Features
-
-- RU/EN language switch (`setContext/getContext`) + theme toggle with `localStorage` persistence.
-- Projects rendered from a generated TypeScript data source (`src/routes/projects/project.ts`).
-- SEO meta tags + Schema.org JSON-LD (`src/routes/schema.ts`, `src/routes/+page.svelte`).
-
-## Project structure
-
-- `src/routes/+page.svelte` — main landing page sections (About/Tech/Projects/Upcoming/Contacts).
-- `src/routes/components/*` — page sections and layout blocks:
-  - `Header.svelte`, `Footer.svelte`, `Contacts.svelte`
-  - `ProjectsCarousel.svelte`, `UpcomingCarousel.svelte`, `Technologies.svelte`
-- `src/lib/*` — reusable UI components:
-  - `Badge.svelte`, `Button.svelte`, `Card.svelte`, `Carousel.svelte`, `Hero.svelte`
-  - `ThemeToggle.svelte`, `LangSwitch.svelte`
-- `src/stories/*` — Storybook stories for UI components.
-- `src/lib/__tests__/*` and `src/routes/page.svelte.spec.ts` — Vitest tests.
-
-## Projects data + editor
-
-<!-- markdownlint-disable MD033 -->
-<details>
-  <summary>Screenshot</summary>
-
-<p align="center">
-  <div style="text-align: center;">
-    <img src="static/assets/editor_main.png" alt="Image 1">
-  </div>
-</p>
-
-</details>
-
-Projects live in two formats:
-
-- `src/routes/projects/project.json` — source of truth for the editor.
-- `src/routes/projects/project.ts` — generated TypeScript module used by the website build.
-
-To manage projects data, use the GUI editor:
-
-```bash
-python scripts/editor.py
-```
-
-See [EDITOR_README.md](scripts/EDITOR_README.md) for details and screenshots.
-
-## Quick start
-
-```bash
+```sh
 npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Open http://localhost:5173/website/.
 
-## Scripts
+## Project catalog
 
-- `npm run dev` — dev server
-- `npm run build` — build static site
-- `npm run preview` — preview production build
-- `npm run check` — `svelte-check`
-- `npm run lint` — Prettier check + ESLint
-- `npm run format` — format with Prettier
-- `npm test` — Vitest (`--run`)
-- `npm run storybook` — Storybook dev server
-- `npm run build-storybook` — Storybook static build
+The single typed source is [src/lib/data/projects.ts](src/lib/data/projects.ts). It contains English and Russian descriptions, repository links and optional video sources for exactly these projects:
 
-## Deploy (GitHub Pages)
+- [svelte-comp](https://github.com/MaestroFusion360/svelte-comp)
+- [Easy G-Code Plot](https://github.com/MaestroFusion360/easy_gcode_plot)
+- [Planning](https://github.com/MaestroFusion360/task_planning)
+- [SmartPost](https://github.com/MaestroFusion360/SmartPost)
+- [CNC Calc](https://github.com/MaestroFusion360/calc-cnc-pwa)
+- [mini-tools](https://github.com/MaestroFusion360/mini-tools)
+- [Fusion Script Console](https://github.com/MaestroFusion360/FusionScriptConsole)
 
-1. Build: `npm run build`.
-2. Publish the contents of `build/` (adapter-static output) to GitHub Pages.
+Cards and Schema.org metadata use this catalog. Edit it directly; no Python editor or generated JSON/TypeScript copies are needed. The Easy G-Code Plot demo is streamed from its project website.
 
-If you deploy under a subpath like `/repo`, ensure SvelteKit `paths.base` is set (see `svelte.config.js`).
+## Structure
+
+- src/lib/data/projects.ts - project data and types.
+- src/lib/data/technologies.ts - the 16 primary tools from the profile README, with local icons.
+- src/lib/ - reusable Svelte components and DOM tests.
+- src/routes/components/ - page sections.
+- src/routes/schema.ts - JSON-LD derived from the catalog.
+- src/stories/ and .storybook/ - component stories.
+- vite.config.ts - SvelteKit, static adapter, base path and Vitest configuration.
+- src/service-worker/ - native SvelteKit offline cache; static/manifest.webmanifest - PWA metadata.
+
+The page supports English/Russian and light/dark themes with localStorage persistence.
+
+## Commands
+
+- npm run check - Svelte and TypeScript checks.
+- npm run lint - Prettier and ESLint.
+- npm run format - format source files.
+- npm test - DOM and Node tests.
+- npm run validate - checks, lint, tests and production build.
+- npm run build - static site in build/.
+- npm run preview - preview the production build.
+- npm run storybook - component development.
+- npm run build-storybook - static Storybook build.
+
+Optional browser tests require Playwright Chromium. Install it with npx playwright install chromium, then set VITEST_BROWSER=1 when running npm test.
+To use an installed Microsoft Edge instead, also set PLAYWRIGHT_CHANNEL=msedge.
+
+TypeScript stays on the latest compatible 6.0 release because typescript-eslint currently requires TypeScript <6.1.
+
+## GitHub Pages
+
+[.github/workflows/pages.yml](.github/workflows/pages.yml) is adapted from [calc-cnc-pwa](https://github.com/MaestroFusion360/calc-cnc-pwa/blob/main/.github/workflows/pages.yml).
+
+Pushes to main run validation, build Storybook, upload build/ and deploy through GitHub Pages Actions. Pull requests targeting main run the same checks without deploying. Manual runs deploy only when main is selected.
+
+In repository Settings - Pages, set Source to GitHub Actions. No gh-pages or static publishing branch is needed. The site and PWA share the /website/ base path.
 
 ## License
 
-MIT, see [LICENSE.md](LICENSE.md).
-
-## Contact
-
-- Email: `maestrofusion360@gmail.com`
-- Telegram: `https://t.me/MaestroFusion360`
+MIT - see [LICENSE.md](LICENSE.md).

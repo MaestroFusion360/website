@@ -1,7 +1,7 @@
 <!-- src/stories/LangSwitch.stories.svelte -->
 <script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
-  import LangSwitch from '$lib/LangSwitch.svelte';
+  import LangSwitch from '#lib/LangSwitch.svelte';
 
   const { Story } = defineMeta({
     title: 'Components/LangSwitch',
@@ -22,7 +22,7 @@
 </script>
 
 <script lang="ts">
-  import { cx } from '$lib/utils';
+  import { cx } from '#lib/utils/index.ts';
 </script>
 
 <Story name="Default">

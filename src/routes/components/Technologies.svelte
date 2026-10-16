@@ -1,7 +1,9 @@
 <!-- src/routes/Technologies.svelte -->
 <script lang="ts">
   import { getContext } from 'svelte';
-  import Badge from '$lib/Badge.svelte';
+  import Badge from '#lib/Badge.svelte';
+  import { technologies } from '#lib/data/technologies.ts';
+  import { asset } from '$app/paths';
   import { TEXTS, type Locale } from '../../lang';
 
   const lang = getContext<{ value: Locale }>('lang');
@@ -13,122 +15,16 @@
   <div class="content-block">
     <h3 data-lang="tech-stack">{t['tech-stack']}</h3>
     <ul class="my-6 flex list-none flex-wrap justify-center gap-5 p-0">
-      <li>
-        <Badge
-          src="assets/fusion_icon.svg"
-          alt="Fusion 360 API"
-          title="Fusion 360 API"
-          href="https://www.autodesk.com/products/fusion-360/overview"
-        />
-      </li>
-
-      <li>
-        <Badge
-          src="assets/python_icon.svg"
-          alt="Python"
-          title="Python"
-          href="https://www.python.org/"
-        />
-      </li>
-
-      <li>
-        <Badge
-          src="assets/svelte_icon.svg"
-          alt="Svelte5"
-          title="Svelte5"
-          href="https://svelte.dev/"
-        />
-      </li>
-
-      <li>
-        <Badge
-          src="assets/c_sharp_icon.svg"
-          alt="C#"
-          title="C#"
-          href="https://learn.microsoft.com/en-us/dotnet/csharp/"
-        />
-      </li>
-
-      <li>
-        <Badge
-          src="assets/nx_icon.png"
-          alt="Siemens NX"
-          title="Siemens NX"
-          href="https://www.plm.automation.siemens.com/global/en/products/nx/"
-        />
-      </li>
-
-      <li>
-        <Badge
-          src="assets/html_icon.svg"
-          alt="HTML5"
-          title="HTML5"
-          href="https://developer.mozilla.org/en-US/docs/Web/HTML"
-        />
-      </li>
-
-      <li>
-        <Badge
-          src="assets/css_icon.svg"
-          alt="CSS3"
-          title="CSS3"
-          href="https://developer.mozilla.org/en-US/docs/Web/CSS"
-        />
-      </li>
-
-      <li>
-        <Badge
-          src="assets/tailwind_icon.svg"
-          alt="Tailwind CSS"
-          title="Tailwind CSS"
-          href="https://tailwindcss.com/"
-        />
-      </li>
-
-      <li>
-        <Badge
-          src="assets/javascript_icon.svg"
-          alt="JavaScript"
-          title="JavaScript"
-          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"
-        />
-      </li>
-
-      <li>
-        <Badge
-          src="assets/typescript_icon.svg"
-          alt="TypeScript"
-          title="TypeScript"
-          href="https://www.typescriptlang.org/"
-        />
-      </li>
-
-      <li>
-        <Badge
-          src="assets/telegram_icon.svg"
-          alt="Aiogram"
-          title="Aiogram"
-          href="https://docs.aiogram.dev/"
-        />
-      </li>
-
-      <li>
-        <Badge
-          src="assets/excel_icon.svg"
-          alt="Excel VBA"
-          title="Excel VBA"
-          href="https://learn.microsoft.com/en-us/office/vba/api/overview/excel"
-        />
-      </li>
-
-      <li>
-        <Badge
-          src="assets/vscode_icon.svg"
-          alt="VS Code"
-          title="VS Code"
-          href="https://code.visualstudio.com/"
-        />
-      </li>
+      {#each technologies as technology (technology.title)}
+        <li>
+          <Badge
+            src={asset(technology.src)}
+            alt={technology.title}
+            title={technology.title}
+            href={technology.href}
+          />
+        </li>
+      {/each}
     </ul>
 
     <h3 data-lang="tech-other">{t['tech-other']}</h3>

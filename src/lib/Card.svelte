@@ -2,7 +2,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
-  import { cx } from '$lib/utils';
+  import { cx } from '#lib/utils/index.ts';
 
   type Variant = 'default' | 'container' | 'project';
 
@@ -110,22 +110,19 @@
     text-underline-offset: 4px;
   }
 
-  .project-card :global(.features-list),
-  .project-card :global(.upcoming-features) {
+  .project-card :global(.features-list) {
     padding-left: 0;
     margin-bottom: 1.1rem;
     list-style-type: none;
   }
 
-  .project-card :global(.features-list li),
-  .project-card :global(.upcoming-features li) {
+  .project-card :global(.features-list li) {
     position: relative;
     padding-left: 2rem;
     margin-bottom: 0.8rem;
   }
 
-  .project-card :global(.features-list li::before),
-  .project-card :global(.upcoming-features li::before) {
+  .project-card :global(.features-list li::before) {
     content: '\2713';
     position: absolute;
     left: 0;
@@ -143,10 +140,12 @@
     background: var(--placeholder-bg);
   }
 
-  .project-card :global(.video-container iframe) {
+  .project-card :global(.video-container iframe),
+  .project-card :global(.video-container video) {
     width: 100%;
     height: 100%;
     border: none;
+    object-fit: contain;
   }
 
   .project-card :global(.video-placeholder) {
@@ -181,8 +180,7 @@
       margin-bottom: 0.65rem;
     }
 
-    .project-card :global(.features-list li),
-    .project-card :global(.upcoming-features li) {
+    .project-card :global(.features-list li) {
       padding-left: 1.6rem;
       margin-bottom: 0.65rem;
     }

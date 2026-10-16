@@ -2,7 +2,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import Button from './Button.svelte';
-  import { cx } from '$lib/utils';
+  import { cx } from '#lib/utils/index.ts';
 
   type Props = {
     items: readonly unknown[];
@@ -202,10 +202,6 @@
     justify-content: center;
     gap: 0.5rem;
     margin-top: 1rem;
-  }
-
-  .upcoming-dots {
-    margin-bottom: 1.5rem;
   }
 
   .dot {

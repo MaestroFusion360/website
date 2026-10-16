@@ -13,7 +13,6 @@
     <a href="#about" data-lang="about-title">{t['about-title']}</a>
     <a href="#technologies" data-lang="tech-title">{t['tech-title']}</a>
     <a href="#projects" data-lang="projects-title">{t['projects-title']}</a>
-    <a href="#upcoming" data-lang="upcoming-title">{t['upcoming-title']}</a>
     <a href="#contact" data-lang="contact-title">{t['contact-title']}</a>
   </nav>
 
