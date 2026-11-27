@@ -141,11 +141,19 @@
   }
 
   .project-card :global(.video-container iframe),
-  .project-card :global(.video-container video) {
+  .project-card :global(.video-container video),
+  .project-card :global(.video-container img) {
     width: 100%;
     height: 100%;
     border: none;
+  }
+
+  .project-card :global(.video-container video) {
     object-fit: contain;
+  }
+
+  .project-card :global(.video-container img) {
+    object-fit: cover;
   }
 
   .project-card :global(.video-placeholder) {

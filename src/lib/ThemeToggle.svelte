@@ -53,6 +53,8 @@
   <!-- sun -->
   <svg
     class="theme-icon theme-icon-sun"
+    width="16"
+    height="16"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -73,6 +75,8 @@
   <!-- moon -->
   <svg
     class="theme-icon theme-icon-moon"
+    width="16"
+    height="16"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -148,6 +152,7 @@
 
   @media (max-width: 640px) {
     .theme-toggle {
+      position: absolute;
       width: 36px;
       height: 36px;
       top: 12px;

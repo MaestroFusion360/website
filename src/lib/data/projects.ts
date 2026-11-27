@@ -1,3 +1,4 @@
+import type { AssetPath } from '$app/types';
 import type { Locale } from '../../lang';
 
 type ProjectTranslation = {
@@ -8,12 +9,39 @@ type ProjectTranslation = {
 
 export type Project = Record<Locale, ProjectTranslation> & {
   link: `https://github.com/MaestroFusion360/${string}`;
+  image?: { src: AssetPath; alt: Record<Locale, string> };
   youtubeId?: string;
   video?: { src: string; poster: string };
 };
 
 // Curated from the linked repositories. Cards and SEO use the same catalog.
 export const projects = [
+  {
+    link: 'https://github.com/MaestroFusion360/minicad',
+    image: {
+      src: 'assets/minicad.png',
+      alt: { en: 'MiniCAD main workspace', ru: 'Основное рабочее окно MiniCAD' }
+    },
+    en: {
+      title: 'MiniCAD',
+      description: 'A CAD/CAM application for DXF drafting, 3D solid editing and CNC programming.',
+      features: [
+        '2D DXF drafting with dimensions, hatches and layers',
+        'STEP and STL import, solid modeling and 2D projections',
+        'Milling and turning toolpaths with NC export from the desktop app or CLI'
+      ]
+    },
+    ru: {
+      title: 'MiniCAD',
+      description:
+        'CAD/CAM-приложение для черчения в DXF, твердотельного 3D-моделирования и программирования станков с ЧПУ.',
+      features: [
+        '2D-чертежи DXF с размерами, штриховками и слоями',
+        'Импорт STEP и STL, моделирование твёрдых тел и построение 2D-проекций',
+        'Траектории фрезерной и токарной обработки с экспортом УП из приложения или командной строки'
+      ]
+    }
+  },
   {
     link: 'https://github.com/MaestroFusion360/easy_gcode_plot',
     video: {
@@ -67,6 +95,10 @@ export const projects = [
   },
   {
     link: 'https://github.com/MaestroFusion360/svelte-comp',
+    image: {
+      src: 'assets/svelt-comp.png',
+      alt: { en: 'Overview of the svelte-comp library', ru: 'Обзор библиотеки svelte-comp' }
+    },
     en: {
       title: 'svelte-comp',
       description:
@@ -90,6 +122,10 @@ export const projects = [
   },
   {
     link: 'https://github.com/MaestroFusion360/task_planning',
+    image: {
+      src: 'assets/task_planning.png',
+      alt: { en: 'Gantt chart in Planning', ru: 'Диаграмма Ганта в Planning' }
+    },
     en: {
       title: 'Planning',
       description: 'A desktop application for visual production task planning and scheduling.',
@@ -111,6 +147,10 @@ export const projects = [
   },
   {
     link: 'https://github.com/MaestroFusion360/calc-cnc-pwa',
+    image: {
+      src: 'assets/cnc-calc-pwa.png',
+      alt: { en: 'CNC Calc milling calculator', ru: 'Расчёт режимов фрезерования в CNC Calc' }
+    },
     en: {
       title: 'CNC Calc',
       description:
@@ -134,6 +174,10 @@ export const projects = [
   },
   {
     link: 'https://github.com/MaestroFusion360/mini-tools',
+    image: {
+      src: 'assets/mini-tools.png',
+      alt: { en: 'mini-tools dashboard', ru: 'Главный экран mini-tools' }
+    },
     en: {
       title: 'mini-tools',
       description: 'A lightweight collection of everyday utilities with offline-first features.',
@@ -155,6 +199,13 @@ export const projects = [
   },
   {
     link: 'https://github.com/MaestroFusion360/FusionScriptConsole',
+    image: {
+      src: 'assets/fusionscriptconsole.png',
+      alt: {
+        en: 'Python editor in Fusion Script Console',
+        ru: 'Редактор Python в Fusion Script Console'
+      }
+    },
     en: {
       title: 'Fusion Script Console',
       description:

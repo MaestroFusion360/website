@@ -2,7 +2,7 @@
 
 Personal portfolio built with SvelteKit 3, Svelte 5, TypeScript and Tailwind CSS 4, exported as a static PWA.
 
-Live: https://maestrofusion360.github.io/website/
+Live: <https://maestrofusion360.github.io/website/>
 
 ## Development
 
@@ -13,12 +13,13 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:5173/website/.
+Open <http://localhost:5173/website/>.
 
 ## Project catalog
 
-The single typed source is [src/lib/data/projects.ts](src/lib/data/projects.ts). It contains English and Russian descriptions, repository links and optional video sources for exactly these projects:
+The single typed source is [src/lib/data/projects.ts](src/lib/data/projects.ts). It contains English and Russian descriptions, repository links and optional screenshots or videos for these projects:
 
+- [MiniCAD](https://github.com/MaestroFusion360/minicad)
 - [svelte-comp](https://github.com/MaestroFusion360/svelte-comp)
 - [Easy G-Code Plot](https://github.com/MaestroFusion360/easy_gcode_plot)
 - [Planning](https://github.com/MaestroFusion360/task_planning)

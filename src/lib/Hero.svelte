@@ -26,13 +26,13 @@
   }: Props = $props();
 </script>
 
-<div {...rest} class={cx('grid gap-6', externalClass)}>
-  <h2 data-lang={titleKey}>
+<div {...rest} class={cx('hero grid gap-6', externalClass)}>
+  <h2 class="hero-title" data-lang={titleKey}>
     {title}
   </h2>
 
-  <div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-stretch">
-    <div class="w-full md:pr-10">
+  <div class="hero-content grid gap-6 md:grid-cols-[1fr_auto] md:items-stretch">
+    <div class="hero-copy w-full md:pr-10">
       <div class="content-block md:mx-0">
         <p data-lang={descriptionKey}>
           {description}
@@ -40,7 +40,9 @@
       </div>
     </div>
 
-    <div class="flex h-full items-center justify-center md:justify-end md:justify-self-end">
+    <div
+      class="hero-brand flex h-full items-center justify-center md:justify-end md:justify-self-end"
+    >
       <img
         src={imageSrc}
         alt={imageAlt}
@@ -56,3 +58,42 @@
     </div>
   </div>
 </div>
+
+<style>
+  @media (max-width: 640px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero-title {
+      grid-area: 1 / 1;
+      margin: 0;
+      text-align: left;
+    }
+
+    .hero-title::after {
+      width: 48px;
+      margin-inline: 0;
+    }
+
+    .hero-content {
+      display: contents;
+    }
+
+    .hero-copy {
+      grid-area: 2 / 1 / 3 / -1;
+    }
+
+    .hero-brand {
+      grid-area: 1 / 2;
+    }
+
+    .hero-brand img {
+      width: 64px;
+      height: 64px;
+      padding: 4px;
+    }
+  }
+</style>

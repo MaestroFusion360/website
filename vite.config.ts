@@ -4,7 +4,31 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import adapter from '@sveltejs/adapter-static';
 import { playwright } from '@vitest/browser-playwright';
 
-export default defineConfig(() => {
+const base = '/website';
+
+export default defineConfig(({ isPreview }) => {
+  if (isPreview) {
+    return {
+      base,
+      appType: 'mpa',
+      build: { outDir: 'build' },
+      preview: { host: '127.0.0.1' },
+      plugins: [
+        {
+          name: 'website-preview-trailing-slash',
+          configurePreviewServer({ middlewares }) {
+            middlewares.use((request, response, next) => {
+              const url = new URL(request.url ?? '/', 'http://localhost');
+              if (url.pathname !== base) return next();
+
+              response.writeHead(307, { Location: `${base}/${url.search}` }).end();
+            });
+          }
+        }
+      ]
+    };
+  }
+
   const enableBrowserTests = process.env.VITEST_BROWSER === '1';
   const isVitest = Boolean(process.env.VITEST);
 
@@ -26,7 +50,7 @@ export default defineConfig(() => {
       tailwindcss(),
       sveltekit({
         adapter: adapter(),
-        paths: { base: '/website' },
+        paths: { base },
         inspector: isVitest
           ? false
           : {

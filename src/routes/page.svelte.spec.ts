@@ -16,6 +16,7 @@ describe('/+page.svelte', () => {
 
     const projects = page.getByRole('region', { name: 'Active projects carousel' });
     for (const name of [
+      'MiniCAD',
       'svelte-comp',
       'Easy G-Code Plot',
       'Planning',
@@ -29,6 +30,11 @@ describe('/+page.svelte', () => {
         .toBeInTheDocument();
     }
     await expect
+      .element(projects.getByRole('link', { name: 'MiniCAD', exact: true }))
+      .toHaveAttribute('href', 'https://github.com/MaestroFusion360/minicad');
+    const screenshot = projects.getByRole('img', { name: 'MiniCAD main workspace' });
+    await expect.poll(() => (screenshot.element() as HTMLImageElement).naturalWidth).toBe(1442);
+    await expect
       .element(projects.getByRole('link', { name: 'CNC Calc', exact: true }))
       .toBeInTheDocument();
     await expect
@@ -37,6 +43,16 @@ describe('/+page.svelte', () => {
     await page.getByRole('button', { name: 'Русский', exact: true }).click();
     await expect
       .element(page.getByRole('heading', { name: 'Проекты', exact: true }))
+      .toBeInTheDocument();
+    await expect
+      .element(projects.getByRole('img', { name: 'Основное рабочее окно MiniCAD' }))
+      .toBeInTheDocument();
+    await expect
+      .element(
+        projects.getByText(
+          'CAD/CAM-приложение для черчения в DXF, твердотельного 3D-моделирования и программирования станков с ЧПУ.'
+        )
+      )
       .toBeInTheDocument();
     await expect
       .element(

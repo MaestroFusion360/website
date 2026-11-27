@@ -121,30 +121,42 @@
 
   @media (max-width: 640px) {
     header {
-      padding: 2.75rem 1rem 2.25rem;
+      padding: 64px 0.75rem 1rem;
+    }
+
+    h1 {
+      margin-bottom: 0.5rem;
     }
 
     .navbar {
-      gap: 0.6rem;
+      gap: 0.25rem;
+      margin-top: 0.5rem;
     }
 
     .navbar a {
+      display: inline-flex;
+      min-height: 2.5rem;
+      align-items: center;
       font-size: 0.95rem;
-      padding: 0.38rem 0.8rem;
+      padding: 0.25rem 0.375rem;
+      white-space: nowrap;
     }
-  }
 
-  @media (max-width: 480px) {
     .social-links {
       position: static;
       justify-content: center;
-      margin: 10px 0;
+      margin-top: 0.5rem;
     }
 
-    .navbar {
-      flex-direction: column;
+    .social-links a {
+      display: inline-flex;
+      min-height: 2rem;
       align-items: center;
-      gap: 0.5rem;
+    }
+
+    .social-links img {
+      width: auto;
+      height: 20px;
     }
   }
 </style>

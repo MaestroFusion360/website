@@ -110,8 +110,10 @@
 
   @media (max-width: 640px) {
     .lang-switch {
+      position: absolute;
+      top: 12px;
       right: 12px;
-      bottom: 12px;
+      bottom: auto;
       padding: 0.3rem 0.4rem;
       --lang-icon-size: 28px;
     }

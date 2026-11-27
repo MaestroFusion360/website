@@ -238,17 +238,44 @@
     }
 
     .projects-carousel {
-      --card-width: calc(100vw - 2.75rem);
-      gap: 1.1rem;
-      padding: 0.65rem calc(50% - (var(--card-width) / 2));
+      --card-width: 100%;
+      gap: 0.875rem;
+      padding: 0.625rem 0;
+      scroll-padding-inline: 0;
     }
-  }
 
-  @media (max-width: 480px) {
-    .projects-carousel {
-      --card-width: calc(100vw - 2rem);
-      gap: 0.9rem;
-      padding: 0.55rem calc(50% - (var(--card-width) / 2));
+    .carousel-dots {
+      flex-wrap: wrap;
+      gap: 0.125rem;
+      margin-top: 0.25rem;
+    }
+
+    .dot,
+    .dot.active {
+      display: grid;
+      width: 1.75rem;
+      height: 1.75rem;
+      place-items: center;
+      background: transparent;
+      transform: none;
+    }
+
+    .dot::before {
+      content: '';
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--dot-bg);
+      transition: background-color var(--transition);
+    }
+
+    .dot.active::before {
+      background: var(--primary-color);
+    }
+
+    .dot:focus-visible {
+      outline: var(--focus-outline);
+      outline-offset: 1px;
     }
   }
 </style>

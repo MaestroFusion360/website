@@ -65,6 +65,7 @@
 </svelte:head>
 
 <ThemeToggle />
+<LangSwitch bind:value={lang.value} />
 
 <Header />
 
@@ -87,6 +88,7 @@
       items={projects}
       locale={lang.value}
       videoMissing={t['video-missing']}
+      videoLoading={t['video-loading']}
       openVideo={t['open-video']}
     />
   </section>
@@ -95,8 +97,6 @@
     <h2 data-lang="contact-title">{t['contact-title']}</h2>
     <Contacts />
   </section>
-
-  <LangSwitch bind:value={lang.value} />
 </main>
 
 <Footer />

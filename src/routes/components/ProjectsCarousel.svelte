@@ -1,6 +1,8 @@
 <!-- src/routes/ProjectsCarousel.svelte -->
 <script lang="ts">
+  import { asset } from '$app/paths';
   import { Card, Carousel } from '#lib';
+  import ProjectVideo from './ProjectVideo.svelte';
 
   import type { Locale } from '../../lang';
   import type { Project } from '#lib/data/projects.ts';
@@ -9,6 +11,7 @@
     items: readonly Project[];
     locale: Locale;
     videoMissing: string;
+    videoLoading: string;
     openVideo: string;
     ariaLabel?: string;
   };
@@ -17,6 +20,7 @@
     items,
     locale,
     videoMissing,
+    videoLoading,
     openVideo,
     ariaLabel = 'Active projects carousel'
   }: Props = $props();
@@ -28,28 +32,18 @@
     {@const projectLocale = project[locale]}
     <Card variant="project" {active} data-index={_index}>
       <div class="video-container">
-        {#if project.video}
-          <video
-            controls
-            playsinline
-            loop
-            preload="none"
-            poster={project.video.poster}
-            aria-label={projectLocale.title}
-          >
-            <source src={project.video.src} type="video/mp4" />
-            <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-            <a href={project.video.src}>{projectLocale.title}</a>
-          </video>
-        {:else if project.youtubeId}
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${project.youtubeId}`}
-            title={projectLocale.title ?? ''}
-            allowfullscreen
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          ></iframe>
+        {#if project.video || project.youtubeId}
+          {#key project.video?.src ?? project.youtubeId}
+            <ProjectVideo
+              video={project.video}
+              youtubeId={project.youtubeId}
+              title={projectLocale.title}
+              loadingLabel={videoLoading}
+              unavailableLabel={videoMissing}
+            />
+          {/key}
+        {:else if project.image}
+          <img src={asset(project.image.src)} alt={project.image.alt[locale]} loading="lazy" />
         {:else}
           <div class="video-placeholder">{videoMissing}</div>
         {/if}
@@ -60,8 +54,10 @@
           href={project.video?.src ?? `https://www.youtube.com/watch?v=${project.youtubeId}`}
           target="_blank"
           rel="noopener noreferrer"
-          class="project-link">{openVideo}</a
+          class="project-link"
         >
+          {openVideo}
+        </a>
         <!-- eslint-enable svelte/no-navigation-without-resolve -->
       {/if}
       <h3>

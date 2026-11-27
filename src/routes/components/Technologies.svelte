@@ -14,7 +14,7 @@
   <h2 data-lang="tech-title">{t['tech-title']}</h2>
   <div class="content-block">
     <h3 data-lang="tech-stack">{t['tech-stack']}</h3>
-    <ul class="my-6 flex list-none flex-wrap justify-center gap-5 p-0">
+    <ul class="technology-list my-6 flex list-none flex-wrap justify-center gap-5 p-0">
       {#each technologies as technology (technology.title)}
         <li>
           <Badge
@@ -81,5 +81,52 @@
     left: 0;
     color: var(--primary-color);
     font-weight: bold;
+  }
+
+  @media (max-width: 640px) {
+    h3 {
+      margin: 1rem 0 0.5rem;
+      font-size: 1.15rem;
+    }
+
+    .technology-list {
+      margin-block: 0.5rem 1rem;
+      gap: 0.5rem;
+    }
+
+    .technology-list :global(a) {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+    }
+
+    .technology-list :global(img) {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+
+    .skills-list {
+      display: grid;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0;
+    }
+
+    .skills-list li {
+      margin-bottom: 0;
+      padding-left: 1rem;
+      line-height: 1.45;
+    }
+  }
+
+  @media (min-width: 360px) and (max-width: 640px) {
+    .skills-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .skills-list li[data-lang='skill-web'] {
+      grid-column: 1 / -1;
+    }
   }
 </style>
