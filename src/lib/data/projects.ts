@@ -9,18 +9,19 @@ type ProjectTranslation = {
 
 export type Project = Record<Locale, ProjectTranslation> & {
   link: `https://github.com/MaestroFusion360/${string}`;
-  image?: { src: AssetPath; alt: Record<Locale, string> };
+  image?: { src: AssetPath; alt: Record<Locale, string>; fit?: 'contain' };
   youtubeId?: string;
-  video?: { src: string; poster: string };
+  video?: { src: string; poster: string | { asset: AssetPath } };
+  marketplaceLink?: `https://marketplace.visualstudio.com/items?itemName=${string}`;
 };
 
 // Curated from the linked repositories. Cards and SEO use the same catalog.
 export const projects = [
   {
-    link: 'https://github.com/MaestroFusion360/minicad',
-    image: {
-      src: 'assets/minicad.png',
-      alt: { en: 'MiniCAD main workspace', ru: 'Основное рабочее окно MiniCAD' }
+    link: 'https://github.com/MaestroFusion360/minicad-site',
+    video: {
+      src: 'https://maestrofusion360.github.io/minicad-site/assets/videos/minicad.mp4',
+      poster: { asset: 'assets/minicad.png' }
     },
     en: {
       title: 'MiniCAD',
@@ -67,6 +68,62 @@ export const projects = [
         'Программы FANUC, SINUMERIK и HEIDENHAIN',
         '3D-траектории и воспроизведение обработки',
         'Симуляция съёма материала и экспорт NC/DXF'
+      ]
+    }
+  },
+  {
+    link: 'https://github.com/MaestroFusion360/cadcam-vscode',
+    marketplaceLink:
+      'https://marketplace.visualstudio.com/items?itemName=MaestroFusion360.cadcam-vscode',
+    image: {
+      src: 'assets/cadcam-vscode.svg',
+      alt: { en: 'CAD/CAM Tools logo', ru: 'Логотип CAD/CAM Tools' },
+      fit: 'contain'
+    },
+    en: {
+      title: 'CAD/CAM Tools for VS Code',
+      description:
+        'A VS Code extension that runs CAD/CAM workflows through local MiniCAD and Easy G-Code Plot installations.',
+      features: [
+        'DXF drawing and STEP/STL model workflows',
+        'Toolpath generation, NC postprocessing and G-code analysis',
+        'Built-in presets, custom workflows and run history'
+      ]
+    },
+    ru: {
+      title: 'CAD/CAM Tools for VS Code',
+      description:
+        'Расширение VS Code для работы с CAD/CAM через локально установленные MiniCAD и Easy G-Code Plot.',
+      features: [
+        'Работа с чертежами DXF и моделями STEP/STL',
+        'Расчёт траекторий, постобработка УП и анализ G-кода',
+        'Готовые и пользовательские сценарии, история запусков'
+      ]
+    }
+  },
+  {
+    link: 'https://github.com/MaestroFusion360/dxf-viewer',
+    image: {
+      src: 'assets/dxf-viewer.svg',
+      alt: { en: 'DXF Viewer logo', ru: 'Логотип DXF Viewer' },
+      fit: 'contain'
+    },
+    en: {
+      title: 'DXF Viewer',
+      description: 'A browser-based viewer for DXF drawings built with Svelte and Three.js.',
+      features: [
+        'Open local drawings without uploading them',
+        'View lines, polylines, circles, arcs, splines and points',
+        'Fit drawing to view, toggle the grid and inspect drawing bounds'
+      ]
+    },
+    ru: {
+      title: 'DXF Viewer',
+      description: 'Просмотр чертежей DXF в браузере на Svelte и Three.js.',
+      features: [
+        'Открытие локальных чертежей без отправки на сервер',
+        'Отображение линий, полилиний, окружностей, дуг, сплайнов и точек',
+        'Вписывание в область просмотра, переключение сетки и отображение границ чертежа'
       ]
     }
   },
@@ -173,6 +230,32 @@ export const projects = [
     }
   },
   {
+    link: 'https://github.com/MaestroFusion360/DrillCalc',
+    image: {
+      src: 'assets/drillcalc.svg',
+      alt: { en: 'DrillCalc icon', ru: 'Иконка DrillCalc' },
+      fit: 'contain'
+    },
+    en: {
+      title: 'DrillCalc',
+      description: 'A calculator for hole coordinates in CNC drilling programs.',
+      features: [
+        'Circular and rectangular hole patterns with a visual preview',
+        'Export G81, G82 or G83 drilling cycles or XY coordinates',
+        'Editable G-code templates with a preview before download'
+      ]
+    },
+    ru: {
+      title: 'DrillCalc',
+      description: 'Калькулятор координат отверстий для программ сверления на станках с ЧПУ.',
+      features: [
+        'Круговые и прямоугольные массивы отверстий с предпросмотром',
+        'Экспорт циклов сверления G81, G82 и G83 или координат XY',
+        'Редактируемые шаблоны G-кода с предпросмотром перед скачиванием'
+      ]
+    }
+  },
+  {
     link: 'https://github.com/MaestroFusion360/mini-tools',
     image: {
       src: 'assets/mini-tools.png',
@@ -224,6 +307,33 @@ export const projects = [
         'Редактор скриптов, вывод и статус сервера',
         'Локальное хранение скриптов с именами и экспортом в файл',
         'Локальный API с доступом по токену'
+      ]
+    }
+  },
+  {
+    link: 'https://github.com/MaestroFusion360/BackupProject',
+    image: {
+      src: 'assets/fusion_icon.svg',
+      alt: { en: 'Fusion 360 logo', ru: 'Логотип Fusion 360' },
+      fit: 'contain'
+    },
+    en: {
+      title: 'BackupProject',
+      description: 'A Fusion 360 add-in that backs up the active project to a local folder.',
+      features: [
+        'Export Fusion designs and assemblies as F3D and F3Z',
+        'Preserve the project folder structure',
+        'Track export progress and cancel if needed'
+      ]
+    },
+    ru: {
+      title: 'BackupProject',
+      description:
+        'Надстройка Fusion 360 для резервного копирования активного проекта в локальную папку.',
+      features: [
+        'Экспорт моделей и сборок Fusion в F3D и F3Z',
+        'Сохранение структуры папок проекта',
+        'Отображение хода экспорта и возможность отмены'
       ]
     }
   }

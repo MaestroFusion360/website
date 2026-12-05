@@ -90,6 +90,7 @@
       videoMissing={t['video-missing']}
       videoLoading={t['video-loading']}
       openVideo={t['open-video']}
+      openGitHub={t['open-github']}
     />
   </section>
 

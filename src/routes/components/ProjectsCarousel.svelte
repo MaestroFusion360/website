@@ -13,6 +13,7 @@
     videoMissing: string;
     videoLoading: string;
     openVideo: string;
+    openGitHub: string;
     ariaLabel?: string;
   };
 
@@ -22,6 +23,7 @@
     videoMissing,
     videoLoading,
     openVideo,
+    openGitHub,
     ariaLabel = 'Active projects carousel'
   }: Props = $props();
 </script>
@@ -30,6 +32,9 @@
   {#snippet children(item: unknown, _index: number, active: boolean)}
     {@const project = item as Project}
     {@const projectLocale = project[locale]}
+    {@const videoLink =
+      project.video?.src ??
+      (project.youtubeId ? `https://www.youtube.com/watch?v=${project.youtubeId}` : undefined)}
     <Card variant="project" {active} data-index={_index}>
       <div class="video-container">
         {#if project.video || project.youtubeId}
@@ -43,18 +48,24 @@
             />
           {/key}
         {:else if project.image}
-          <img src={asset(project.image.src)} alt={project.image.alt[locale]} loading="lazy" />
+          <img
+            src={asset(project.image.src)}
+            alt={project.image.alt[locale]}
+            loading="lazy"
+            style:object-fit={project.image.fit}
+          />
         {:else}
           <div class="video-placeholder">{videoMissing}</div>
         {/if}
       </div>
-      {#if project.youtubeId || project.video}
+      {#if videoLink}
         <!-- eslint-disable svelte/no-navigation-without-resolve -->
         <a
-          href={project.video?.src ?? `https://www.youtube.com/watch?v=${project.youtubeId}`}
+          href={videoLink}
           target="_blank"
           rel="noopener noreferrer"
           class="project-link"
+          aria-label={`${openVideo} ${projectLocale.title}`}
         >
           {openVideo}
         </a>
@@ -77,6 +88,18 @@
           {projectLocale.title ?? ''}
         {/if}
       </h3>
+      {#if project.marketplaceLink}
+        <!-- eslint-disable svelte/no-navigation-without-resolve -->
+        <a
+          href={project.marketplaceLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="project-link"
+        >
+          VS Code Marketplace
+        </a>
+        <!-- eslint-enable svelte/no-navigation-without-resolve -->
+      {/if}
       <p>{projectLocale.description}</p>
       {#if projectLocale.features?.length}
         <ul class="features-list">
@@ -87,6 +110,38 @@
           {/each}
         </ul>
       {/if}
+      <footer>
+        <!-- eslint-disable svelte/no-navigation-without-resolve -->
+        <a
+          href={project.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${openGitHub} (${projectLocale.title})`}
+        >
+          {openGitHub}
+        </a>
+        <!-- eslint-enable svelte/no-navigation-without-resolve -->
+      </footer>
     </Card>
   {/snippet}
 </Carousel>
+
+<style>
+  footer {
+    flex-shrink: 0;
+    margin-block-start: auto;
+    border-block-start: 1px solid var(--surface-border);
+    text-align: center;
+  }
+
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    color: var(--text-color);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+</style>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { asset } from '$app/paths';
   import type { Project } from '#lib/data/projects.ts';
   import { loadYouTubeApi, type YouTubePlayer } from './youtube';
 
@@ -117,7 +118,7 @@
 {:else if video}
   <video
     {@attach watchNativeVideo}
-    poster={video.poster}
+    poster={typeof video.poster === 'string' ? video.poster : asset(video.poster.asset)}
     aria-label={title}
     controls
     playsinline

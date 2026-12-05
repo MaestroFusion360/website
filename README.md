@@ -19,16 +19,20 @@ Open <http://localhost:5173/website/>.
 
 The single typed source is [src/lib/data/projects.ts](src/lib/data/projects.ts). It contains English and Russian descriptions, repository links and optional screenshots or videos for these projects:
 
-- [MiniCAD](https://github.com/MaestroFusion360/minicad)
+- [MiniCAD](https://github.com/MaestroFusion360/minicad-site)
 - [svelte-comp](https://github.com/MaestroFusion360/svelte-comp)
 - [Easy G-Code Plot](https://github.com/MaestroFusion360/easy_gcode_plot)
+- [CAD/CAM Tools for VS Code](https://github.com/MaestroFusion360/cadcam-vscode) ([VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=MaestroFusion360.cadcam-vscode))
+- [DXF Viewer](https://github.com/MaestroFusion360/dxf-viewer)
 - [Planning](https://github.com/MaestroFusion360/task_planning)
 - [SmartPost](https://github.com/MaestroFusion360/SmartPost)
 - [CNC Calc](https://github.com/MaestroFusion360/calc-cnc-pwa)
+- [DrillCalc](https://github.com/MaestroFusion360/DrillCalc)
 - [mini-tools](https://github.com/MaestroFusion360/mini-tools)
 - [Fusion Script Console](https://github.com/MaestroFusion360/FusionScriptConsole)
+- [BackupProject](https://github.com/MaestroFusion360/BackupProject)
 
-Cards and Schema.org metadata use this catalog. Edit it directly; no Python editor or generated JSON/TypeScript copies are needed. The Easy G-Code Plot demo is streamed from its project website.
+Cards and Schema.org metadata use this catalog. Edit it directly; no Python editor or generated JSON/TypeScript copies are needed. The MiniCAD and Easy G-Code Plot demos are streamed from their project websites.
 
 ## Structure
 

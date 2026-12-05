@@ -20,7 +20,8 @@ I focus on clarity, predictable behavior and tools that actually help engineers 
     'skill-web': '<strong>Web applications & UI (Svelte 5, TypeScript, Tailwind)</strong>',
     'video-missing': 'Video not available',
     'video-loading': 'Loading video…',
-    'open-video': 'Open video'
+    'open-video': 'Open video',
+    'open-github': 'Open on GitHub'
   },
   ru: {
     title: 'Привет, я MaestroFusion360',
@@ -42,7 +43,8 @@ I focus on clarity, predictable behavior and tools that actually help engineers 
     'skill-web': '<strong>Веб-приложения и UI (Svelte 5, TypeScript, Tailwind)</strong>',
     'video-missing': 'Видео недоступно',
     'video-loading': 'Загрузка видео…',
-    'open-video': 'Открыть видео'
+    'open-video': 'Открыть видео',
+    'open-github': 'Открыть на GitHub'
   }
 } as const;
 
